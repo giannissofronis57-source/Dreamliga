@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAMLIGA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+    header {
+      background: #cc0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #a80000;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .upload-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>DREAMLIGA</header>
+
+  <nav>
+    <a href="#news">NEWS</a>
+    <a href="#merch">MERCH</a>
+  </nav>
+
+  <!-- NEWS SECTION -->
+  <section id="news">
+    <h2>NEWS</h2>
+    <p>Εδώ μπορείς να ανεβάζεις φωτογραφίες και κείμενο για νέα.</p>
+
+    <div class="upload-box">
+      <label>Ανέβασε φωτογραφία:</label>
+      <input type="file" accept="image/*"><br><br>
+      <label>Κείμενο:</label>
+      <textarea rows="4" style="width:100%"></textarea>
+      <br><br>
+      <button>Αποθήκευση</button>
+    </div>
+
+    <div class="gallery">
+      <!-- Εδώ θα εμφανίζονται τα νέα που ανεβάζεις -->
+    </div>
+  </section>
+
+  <!-- MERCH SECTION -->
+  <section id="merch">
+    <h2>MERCH</h2>
+    <p>Ανέβασε φωτογραφίες από ρούχα.</p>
+
+    <div class="upload-box">
+      <label>Ανέβασε φωτογραφία ρούχου:</label>
+      <input type="file" accept="image/*"><br><br>
+      <button>Αποθήκευση</button>
+    </div>
+
+    <div class="gallery">
+      <!-- Εδώ θα εμφανίζονται τα merch -->
+    </div>
+  </section>
+<script>
+  function showSection(id) {
+    document.getElementById('news').style.display = 'none';
+    document.getElementById('merch').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+  }
+  document.querySelector('a[href="#news"]').onclick = () => showSection('news');
+  document.querySelector('a[href="#merch"]').onclick = () => showSection('merch');
+  // default
+  showSection('news');
+</script>
+</body>
+</html>
